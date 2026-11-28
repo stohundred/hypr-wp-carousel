@@ -1,7 +1,7 @@
 # hypr-wp-carousel
 
 
-
+https://github.com/user-attachments/assets/9147fceb-a2bb-4901-99f3-0fa2826f1b0b
 
 
 Wallpaper picker carousel for Hyprland, made with Quickshell. Bind a key, scroll through cards, press Enter. No relogin, colors follow the wallpaper.
