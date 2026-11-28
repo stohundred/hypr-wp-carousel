@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Автозапуск: ставит последние выбранные обои.
+# autostart: put the last wallpaper back
 f=$(cat ~/.cache/wp-current 2>/dev/null)
 [ -f "$f" ] || exit
 case "${f,,}" in

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Использование: ./install.sh [папка_с_обоями]
+# usage: ./install.sh [wallpaper dir]
 set -e
 WPDIR="${1:-$HOME/Pictures/Wallpapers}"
 WPDIR="${WPDIR%/}"
@@ -7,15 +7,15 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 SC="$HOME/.config/hypr/scripts"
 QS="$HOME/.config/quickshell/wp"
 
-echo "Папка с обоями: $WPDIR"
+echo "wallpaper dir: $WPDIR"
 
 missing=()
 for c in quickshell swaybg mpvpaper wal ffmpeg python3 hyprctl; do
   command -v "$c" >/dev/null || missing+=("$c")
 done
 if [ ${#missing[@]} -gt 0 ]; then
-  echo "Не хватает: ${missing[*]}"
-  echo "Arch: sudo pacman -S swaybg ffmpeg python-pywal   (quickshell и mpvpaper обычно из AUR)"
+  echo "missing: ${missing[*]}"
+  echo "arch: sudo pacman -S swaybg ffmpeg python-pywal (quickshell, mpvpaper are in the AUR)"
   exit 1
 fi
 
@@ -28,26 +28,26 @@ sed -e "s#@WPDIR@#$WPDIR#g" -e "s#@HOME@#$HOME#g" "$HERE/src/shell.qml" > "$QS/s
 chmod +x "$SC"/*.sh
 
 echo
-echo "Файлы установлены. Осталось добавить в конфиг Hyprland (я его сам не трогаю)."
+echo "installed. now add this to your hyprland config (i dont touch it):"
 echo
 if [ -f "$HOME/.config/hypr/hyprland.lua" ]; then
 cat << EOT
-=== hyprland.lua ===
+-- hyprland.lua
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("$SC/wp-open.sh"))
 hl.exec_cmd("$SC/wp-restore.sh")
 
--- рамки окон от обоев, перед блоком general:
+-- borders, put before the general block
 local ok, wc = pcall(dofile, os.getenv("HOME") .. "/.cache/wal/hypr-border.lua")
 local act = ok and wc.active or {"rgba(202224ee)", "rgba(A7A3A4ee)"}
--- и в настройках: active_border = { colors = act, angle = 0 },
+-- then: active_border = { colors = act, angle = 0 },
 EOT
 else
 cat << EOT
-=== hyprland.conf ===
+# hyprland.conf
 bind = SUPER, W, exec, $SC/wp-open.sh
 exec-once = $SC/wp-restore.sh
 
-# рамки окон от обоев (файл появится после первого выбора обоев):
+# borders (file shows up after the first pick)
 source = ~/.cache/wal/hypr-border.conf
 general {
     col.active_border = \$wp_border1 \$wp_border2 45deg
@@ -56,10 +56,9 @@ EOT
 fi
 cat << EOT
 
-=== kitty.conf (в самый конец, иначе colors перебьёт прозрачность) ===
+# kitty.conf, at the very end (colors file overrides opacity otherwise)
 include ~/.cache/wal/colors-kitty.conf
 background_opacity 0.8
 
-Не держи в автозапуске другие демоны обоев (hyprpaper, swww, старый mpvpaper).
-Готово. Проверка: $SC/wp-open.sh
+remove other wallpaper daemons from autostart (hyprpaper, swww, old mpvpaper).
 EOT

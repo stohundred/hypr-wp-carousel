@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Делает превьюшки для видео и открывает карусель.
+# make video thumbs first, then open the picker
 d="@WPDIR@"
 t="$HOME/.cache/wp-thumbs"
 mkdir -p "$t"

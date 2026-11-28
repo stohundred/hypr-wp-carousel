@@ -1,58 +1,41 @@
 # hypr-wp-carousel
 
-A wallpaper picker carousel for Hyprland, built with Quickshell.
+Wallpaper picker carousel for Hyprland, made with Quickshell. Bind a key, scroll through cards, press Enter. No relogin, colors follow the wallpaper.
 
-Press a keybind, scroll through your wallpapers as big cards, hit Enter. The wallpaper changes instantly with no relogin, and your colors follow it.
+- images via `swaybg`, videos (`mp4/webm/mkv/mov`) via `mpvpaper` (muted, looped)
+- opens on the wallpaper you currently have
+- `pywal` palette from the wallpaper (first-second frame for videos)
+- window borders use the two most contrasting palette colors
+- works with `hyprland.lua` and the old `hyprland.conf`
 
-## Features
-
-- Carousel UI that opens on your current wallpaper
-- Images (`jpg`, `png`, `webp`) are set with `swaybg`
-- Videos (`mp4`, `webm`, `mkv`, `mov`) are set with `mpvpaper`, muted and looped
-- `pywal` palette generated from the wallpaper (for videos, a frame from the first second is used)
-- Window borders colored with the two most contrasting colors of the palette
-- Works with both the new Lua config (`hyprland.lua`) and the classic `hyprland.conf`
-
-## Dependencies
+## Deps
 
 `quickshell`, `swaybg`, `mpvpaper`, `python-pywal`, `ffmpeg`, `python3`
 
-On Arch: `sudo pacman -S swaybg ffmpeg python-pywal`, the rest from the AUR.
+Arch: `sudo pacman -S swaybg ffmpeg python-pywal`, the rest is in the AUR.
 
 ## Install
 
 ```bash
 git clone https://github.com/stohundred/hypr-wp-carousel
 cd hypr-wp-carousel
-./install.sh /path/to/your/wallpapers   # default: ~/Pictures/Wallpapers
+./install.sh /path/to/wallpapers   # default ~/Pictures/Wallpapers
 ```
 
-The installer copies the scripts to `~/.config/hypr/scripts`, the QML to `~/.config/quickshell/wp`, and prints the lines to add to your Hyprland config. It does not edit your config.
+Copies scripts to `~/.config/hypr/scripts`, the QML to `~/.config/quickshell/wp`, and prints what to add to your hyprland config. It does not edit your config. Works fine from fish.
 
-If you use fish, just run `./install.sh` as usual, it has a bash shebang.
+## Keys
 
-Do not keep other wallpaper daemons (hyprpaper, swww, an old mpvpaper) in your autostart, they will draw over or under the carousel.
+Left/Right or click a side card to browse, Enter or click the center card to apply, Esc or click outside to close.
 
-## Controls
+## Problems
 
-| Key / action | Result |
-| --- | --- |
-| Left / Right, click a side card | Browse |
-| Enter, click the center card | Apply |
-| Esc, click outside | Close |
+- **`4;0;#...` garbage in a dunst notification**: remove `wal -R` / `cat ~/.cache/wal/sequences` from `config.fish`.
+- **kitty lost transparency**: put `background_opacity` after the `include colors-kitty.conf` line, last one wins.
+- **video wallpaper dies after picking**: the script has to be started by hyprland, not by quickshell. `wp-launch.sh` does that.
+- **default hyprland wallpaper showing**: nothing is drawing the background, check `pgrep -a swaybg; pgrep -a mpvpaper`.
+- single quotes in file names will break things.
 
-## Troubleshooting
-
-- **Garbage like `4;0;#...` in a dunst notification.** Remove `wal -R` and `cat ~/.cache/wal/sequences` from your `config.fish`. Kitty colors come from `colors-kitty.conf`, the installer prints the line to add.
-- **Kitty lost its transparency.** Put `background_opacity` after the `include colors-kitty.conf` line, the later one wins.
-- **Video wallpaper does not stick when picked from the carousel.** The script must be launched through Hyprland, not as a child of quickshell. This is what `wp-launch.sh` does.
-- **You see the default Hyprland wallpaper.** Nothing is drawing the background. Check `pgrep -a swaybg; pgrep -a mpvpaper`.
-- File names containing a single quote are not supported.
-
-## Status
-
-Tested on Arch with Hyprland using the Lua config, and kitty. The `hyprland.conf` branch is written from the docs and has not been tested on a real setup, so please open an issue if it breaks.
-
-## License
+Tested on Arch, Hyprland with the Lua config, kitty. The `hyprland.conf` branch is untested, open an issue if it breaks.
 
 MIT
