@@ -1,44 +1,58 @@
 # hypr-wp-carousel
 
-Карусель выбора обоев для Hyprland на Quickshell, как в Material-ришках.
+A wallpaper picker carousel for Hyprland, built with Quickshell.
 
-- Карусель с карточками, открывается на текущих обоях
-- Картинки (`jpg/png/webp`) ставятся через `swaybg`
-- Видео (`mp4/webm/mkv/mov`) ставятся через `mpvpaper` без звука, с зацикливанием
-- Палитра `pywal` из обоев (для видео берётся кадр с 1-й секунды)
-- Рамка окон красится двумя самыми контрастными цветами палитры
-- Работает и на `hyprland.conf`, и на новом `hyprland.lua`
+Press a keybind, scroll through your wallpapers as big cards, hit Enter. The wallpaper changes instantly with no relogin, and your colors follow it.
 
-## Зависимости
+## Features
 
-`quickshell`, `swaybg`, `mpvpaper`, `python-pywal`, `ffmpeg`, `python3`.
+- Carousel UI that opens on your current wallpaper
+- Images (`jpg`, `png`, `webp`) are set with `swaybg`
+- Videos (`mp4`, `webm`, `mkv`, `mov`) are set with `mpvpaper`, muted and looped
+- `pywal` palette generated from the wallpaper (for videos, a frame from the first second is used)
+- Window borders colored with the two most contrasting colors of the palette
+- Works with both the new Lua config (`hyprland.lua`) and the classic `hyprland.conf`
 
-Arch: `sudo pacman -S swaybg ffmpeg python-pywal`, остальное из AUR.
+## Dependencies
 
-## Установка
+`quickshell`, `swaybg`, `mpvpaper`, `python-pywal`, `ffmpeg`, `python3`
+
+On Arch: `sudo pacman -S swaybg ffmpeg python-pywal`, the rest from the AUR.
+
+## Install
 
 ```bash
 git clone https://github.com/stohundred/hypr-wp-carousel
 cd hypr-wp-carousel
-./install.sh /путь/к/папке/с/обоями   # по умолчанию ~/Pictures/Wallpapers
+./install.sh /path/to/your/wallpapers   # default: ~/Pictures/Wallpapers
 ```
 
-Установщик копирует скрипты в `~/.config/hypr/scripts`, QML в `~/.config/quickshell/wp` и печатает строки для конфига Hyprland. Сам конфиг он не правит.
+The installer copies the scripts to `~/.config/hypr/scripts`, the QML to `~/.config/quickshell/wp`, and prints the lines to add to your Hyprland config. It does not edit your config.
 
-Fish: установщик на bash, запускай `./install.sh` как обычно, он сам берёт нужный интерпретатор.
+If you use fish, just run `./install.sh` as usual, it has a bash shebang.
 
-## Управление
+Do not keep other wallpaper daemons (hyprpaper, swww, an old mpvpaper) in your autostart, they will draw over or under the carousel.
 
-Стрелки или клик по боковой карточке листают, Enter или клик по центральной применяет, Esc или клик мимо закрывает.
+## Controls
 
-## Частые проблемы
+| Key / action | Result |
+| --- | --- |
+| Left / Right, click a side card | Browse |
+| Enter, click the center card | Apply |
+| Esc, click outside | Close |
 
-- **Мусор `4;0;#...` в уведомлении dunst.** Не добавляй `wal -R` и `cat ~/.cache/wal/sequences` в `config.fish`. Цвета kitty берутся из `colors-kitty.conf`.
-- **Пропала прозрачность kitty.** Поставь `background_opacity` после `include colors-kitty.conf`.
-- **Видео не ставится из карусели.** Процесс должен запускаться через Hyprland, а не как потомок quickshell. Это делает `wp-launch.sh`.
-- **На дефолтной обоине Hyprland.** Фон никто не рисует: проверь `pgrep -a swaybg; pgrep -a mpvpaper` и что нет других демонов обоев.
-- Пути с одинарной кавычкой `'` в имени файла не поддерживаются.
+## Troubleshooting
 
-## Статус
+- **Garbage like `4;0;#...` in a dunst notification.** Remove `wal -R` and `cat ~/.cache/wal/sequences` from your `config.fish`. Kitty colors come from `colors-kitty.conf`, the installer prints the line to add.
+- **Kitty lost its transparency.** Put `background_opacity` after the `include colors-kitty.conf` line, the later one wins.
+- **Video wallpaper does not stick when picked from the carousel.** The script must be launched through Hyprland, not as a child of quickshell. This is what `wp-launch.sh` does.
+- **You see the default Hyprland wallpaper.** Nothing is drawing the background. Check `pgrep -a swaybg; pgrep -a mpvpaper`.
+- File names containing a single quote are not supported.
 
-Проверено на Arch, Hyprland с Lua-конфигом и kitty. Ветка с классическим `hyprland.conf` написана по документации и вживую не гонялась, если сломается, открывай issue.
+## Status
+
+Tested on Arch with Hyprland using the Lua config, and kitty. The `hyprland.conf` branch is written from the docs and has not been tested on a real setup, so please open an issue if it breaks.
+
+## License
+
+MIT
