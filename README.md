@@ -18,7 +18,7 @@ Arch: `sudo pacman -S swaybg ffmpeg python-pywal`, остальное из AUR.
 ## Установка
 
 ```bash
-git clone https://github.com/<you>/hypr-wp-carousel
+git clone https://github.com/stohundred/hypr-wp-carousel
 cd hypr-wp-carousel
 ./install.sh /путь/к/папке/с/обоями   # по умолчанию ~/Pictures/Wallpapers
 ```
